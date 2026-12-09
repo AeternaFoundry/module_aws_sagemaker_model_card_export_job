@@ -12,5 +12,12 @@ resource "aws_sagemaker_model_card_export_job" "sagemaker_model_card_export_jobs
       s3_output_path = output_config.value.s3_output_path
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 

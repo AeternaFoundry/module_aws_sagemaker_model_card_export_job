@@ -9,6 +9,8 @@ Optional:
     - region
     - output_config (block):
         - s3_output_path (required)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -19,6 +21,9 @@ EOT
     output_config = optional(list(object({
       s3_output_path = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
